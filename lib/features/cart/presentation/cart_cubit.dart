@@ -1,12 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../menu/domain/menu_item.dart';
-import '../domain/cart_line.dart';
+import '../domain/cart.dart';
 
-class CartCubit extends Cubit<CartLine> {
-  CartCubit(MenuItem menuItem) : super(CartLine.empty(menuItem));
+class CartCubit extends Cubit<Cart> {
+  CartCubit() : super(const Cart.empty());
 
-  void add() => emit(state.increment());
-  void remove() => emit(state.decrement());
-  void reset() => emit(state.reset());
+  void addItem(MenuItem item) => emit(state.addItem(item));
+  void decreaseItem(int menuId) => emit(state.decreaseItem(menuId));
+  void clear() => emit(state.clear());
 }
